@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portfolio | Art, Research & Projects</title>
+  <style>
+    :root {
+      --bg: #fafafa;
+      --text: #1a1a1a;
+      --muted: #666666;
+      --border: #e5e5e5;
+      --accent: #000000;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem;
+    }
+
+    header {
+      margin-bottom: 3rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2rem;
+    }
+
+    h1 { font-size: 2rem; font-weight: 600; margin-bottom: 0.5rem; }
+    p.bio { color: var(--muted); font-size: 1.1rem; }
+
+    nav {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    nav a:hover { color: var(--muted); }
+
+    section { margin-bottom: 4rem; }
+    h2 { font-size: 1.3rem; margin-bottom: 1.5rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+
+    /* Gallery Grid for Art */
+    .art-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .art-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      border-radius: 4px;
+    }
+
+    .art-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .art-card .info {
+      padding: 1rem;
+    }
+
+    .art-card h3 { font-size: 1rem; margin-bottom: 0.25rem; }
+    .art-card p { font-size: 0.85rem; color: var(--muted); }
+
+    /* List Layout for Investigations / Writing */
+    .investigation-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .investigation-item {
+      padding: 1.25rem;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+
+    .investigation-item .date {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+    }
+
+    .investigation-item h3 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+    .investigation-item p { font-size: 0.95rem; color: #444; }
+
+    /* Other Things / Miscellaneous */
+    .misc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .misc-card {
+      padding: 1rem;
+      border: 1px dashed var(--border);
+      background: #fff;
+      border-radius: 4px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 2rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Your Name</h1>
+    <p class="bio">Artist, Independent Researcher, & Builder.</p>
+    <nav>
+      <a href="#art">Art</a>
+      <a href="#investigations">Investigations</a>
+      <a href="#projects">Other Things</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Art Section -->
+  <section id="art">
+    <h2>Art & Visual Work</h2>
+    <div class="art-grid">
+      <div class="art-card">
+        <img src="https://via.placeholder.com/400x300" alt="Work 1">
+        <div class="info">
+          <h3>Title of Piece</h3>
+          <p>Medium / Dimensions (2026)</p>
+        </div>
+      </div>
+      <div class="art-card">
+        <img src="https://via.placeholder.com/400x300" alt="Work 2">
+        <div class="info">
+          <h3>Title of Piece</h3>
+          <p>Medium / Dimensions (2025)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Investigations Section -->
+  <section id="investigations">
+    <h2>Investigations & Writing</h2>
+    <div class="investigation-list">
+      <article class="investigation-item">
+        <div class="date">August 2026</div>
+        <h3>An Analysis of Emerging Technical Paradigms</h3>
+        <p>A brief summary of what this investigation covers, key insights found, or a link to the full document/PDF.</p>
+      </article>
+      <article class="investigation-item">
+        <div class="date">May 2026</div>
+        <h3>Explorations into Visual Media Systems</h3>
+        <p>Field notes, research methodology, and findings from an open query into creative practices.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Other Things Section -->
+  <section id="projects">
+    <h2>Other Things</h2>
+    <div class="misc-grid">
+      <div class="misc-card">
+        <h3>Side Project A</h3>
+        <p style="font-size: 0.85rem; color: var(--muted);">An experimental tool or repository.</p>
+      </div>
+      <div class="misc-card">
+        <h3>Archive / Notes</h3>
+        <p style="font-size: 0.85rem; color: var(--muted);">A collection of links, tools, and reading lists.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <span>© 2026 Your Name</span>
+    <span>Contact: <a href="mailto:email@example.com" style="color: var(--muted);">email@example.com</a></span>
+  </footer>
+
+</body>
+</html>
