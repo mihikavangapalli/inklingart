@@ -388,14 +388,17 @@
     // 6 Curated Inline SVG Artworks (2 Digital, 2 Pencil Art, 2 Acrylic)
     const artworks = [
    {
+  id: "hope",
   title: "Hope",
-  category: "Pencil Art", // or "Digital" or "Acrylic"
+  category: "Pencil Art",
   medium: "Pencil & Ink",
   year: "2026",
+  baseLikes: 0,
   src: "hope.png",
-  alt: "Violin and sheet music illustration titled Hope",
   description: "Hope!!"
 },
+      { id: "koi", title: "Koi", category: "Digital", medium: "Digital", year: "2026", baseLikes: 0, src: "art/koi.png", description: "..." }
+      ,
       {
         id: "evening-streetlamp",
         title: "Evening Streetlamp",
@@ -641,7 +644,7 @@
 
     function openLightbox(piece) {
       currentLightboxPiece = piece;
-      lightboxArtwork.innerHTML = piece.svg;
+lightboxArtwork.innerHTML = piece.src ? `<img src="${piece.src}" alt="${piece.alt || piece.title}" style="width:100%;height:auto;">`: piece.svg; 
       const svgEl = lightboxArtwork.querySelector("svg");
       if (svgEl) {
         svgEl.style.maxHeight = "62vh";
@@ -682,7 +685,7 @@
 
         const media = document.createElement("div");
         media.className = "art-media aspect-[4/5] w-full";
-        media.innerHTML = piece.svg;
+        media.innerHTML = piece.src? `<img src="${piece.src}" alt="${piece.alt || piece.title}" style="width:100%;height:100%;object-fit:cover;">`: piece.svg;
         frame.appendChild(media);
 
         const metaRow = document.createElement("div");
