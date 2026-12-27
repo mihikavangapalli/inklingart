@@ -592,6 +592,10 @@
 
         metaRow.append(title, year);
 
+        const desc = document.createElement("p");
+        desc.className = "m-0 mt-1 px-1 text-sm leading-snug text-[#7d7076] line-clamp-2";
+        desc.textContent = piece.description || "";
+        
         const subRow = document.createElement("div");
         subRow.className = "mt-1 flex items-center justify-between gap-3 px-1";
 
@@ -619,8 +623,8 @@
         });
 
         subRow.append(medium, likeBtn);
-        card.append(frame, metaRow, subRow);
-
+        card.append(frame, metaRow, desc, subRow);
+        
         card.addEventListener("click", () => openLightbox(piece));
         card.addEventListener("keydown", (event) => {
           if (event.key === "Enter" || event.key === " ") {
