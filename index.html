@@ -548,7 +548,6 @@ function toggleLike(pieceId) {
           activeCategory = category;
           renderFilters();
           renderGallery();
-          loadIssueLikes();
         });
         filterBar.appendChild(btn);
       });
@@ -743,6 +742,7 @@ function toggleLike(pieceId) {
     // Initialize
     renderFilters();
     renderGallery();
+    loadIssueLikes();
     renderPosts();
   </script>
 </body>
