@@ -337,33 +337,34 @@
       &times;
     </button>
 
-    <figure class="m-0 flex w-full max-w-4xl flex-col items-center gap-5">
-      <div
-        id="lightbox-artwork"
-        class="flex max-h-[66vh] w-full max-w-2xl items-center justify-center rounded-2xl bg-white p-3.5 shadow-2xl"
-      ></div>
+      <figure class="m-0 flex w-full max-w-6xl flex-col items-center gap-6 lg:flex-row lg:items-center lg:gap-10">
+  <div
+    id="lightbox-artwork"
+    class="flex w-full items-center justify-center lg:flex-1"
+  ></div>
 
-      <figcaption class="flex w-full max-w-2xl flex-wrap items-start justify-between gap-4 border-t border-white/15 pt-4">
-        <div>
-          <h2 id="lightbox-title" class="font-artbook m-0 text-2xl font-medium text-[#fcfaf9] sm:text-3xl"></h2>
-          <p id="lightbox-details" class="m-0 mt-1 text-xs tracking-wider text-[#d4c9cd]"></p>
-        </div>
+  <figcaption class="flex w-full flex-col gap-4 lg:w-80 lg:shrink-0 lg:border-l lg:border-white/15 lg:pl-8">
+    <div>
+      <h2 id="lightbox-title" class="font-artbook m-0 text-2xl font-medium text-[#fcfaf9] sm:text-3xl"></h2>
+      <p id="lightbox-details" class="m-0 mt-1 text-xs tracking-wider text-[#d4c9cd]"></p>
+    </div>
 
-        <button
-          id="lightbox-like-btn"
-          class="like-btn !text-[#f2e9ec] hover:!bg-white/10 hover:!text-[#f0a5b8]"
-          type="button"
-          aria-label="Like artwork"
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 20.5s-7.5-4.7-9.5-9C.9 8 2.8 4.5 6.5 4.5c2.1 0 3.7 1.1 4.6 2.5h1.8c.9-1.4 2.5-2.5 4.6-2.5 3.7 0 5.6 3.5 4 7-2 4.3-9.5 9-9.5 9z" />
-          </svg>
-          <span id="lightbox-like-count">0</span>
-        </button>
+    <p id="lightbox-description" class="m-0 text-sm leading-relaxed text-[#e8dfe2]"></p>
 
-        <p id="lightbox-description" class="m-0 w-full text-sm leading-relaxed text-[#e8dfe2]"></p>
-      </figcaption>
-    </figure>
+    <button
+      id="lightbox-like-btn"
+      class="like-btn self-start !text-[#f2e9ec] hover:!bg-white/10 hover:!text-[#f0a5b8]"
+      type="button"
+      aria-label="Like artwork"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 20.5s-7.5-4.7-9.5-9C.9 8 2.8 4.5 6.5 4.5c2.1 0 3.7 1.1 4.6 2.5h1.8c.9-1.4 2.5-2.5 4.6-2.5 3.7 0 5.6 3.5 4 7-2 4.3-9.5 9-9.5 9z" />
+      </svg>
+      <span id="lightbox-like-count">0</span>
+    </button>
+  </figcaption>
+</figure>
+
   </dialog>
 
   <!-- Studio Post Reader Dialog (ready for future posts) -->
