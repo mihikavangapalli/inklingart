@@ -471,31 +471,21 @@
       }
     }
 
-const REPO = "mihikavangapalli/inklingart";
-let issueLikes = {};
+const SUPABASE_URL = "https://inmopeshmieorhpumpxr.supabase.co";
+const SUPABASE_KEY = "sb_publishable_XO7qFgX6yOM2twG3a77ZMA_yAXns8KE";
+const sbHeaders = { apikey: SUPABASE_KEY, "Content-Type": "application/json" };
+let likeCounts = {};
 
 function getLikeCount(piece) {
-  return issueLikes[piece.id]?.count ?? 0;
+  return likeCounts[piece.id] ?? 0;
 }
 
-async function loadIssueLikes() {
+async function loadLikes() {
   try {
-    const cached = sessionStorage.getItem("issue-likes");
-    if (cached) {
-      issueLikes = JSON.parse(cached);
-    } else {
-      const res = await fetch(`https://api.github.com/repos/${REPO}/issues?state=open&per_page=100`);
-      if (!res.ok) throw new Error("GitHub API " + res.status);
-      const issues = await res.json();
-      issues.forEach((issue) => {
-        if (issue.pull_request) return;
-        issueLikes[issue.title.trim()] = {
-          count: (issue.reactions["+1"] || 0) + (issue.reactions.heart || 0),
-          url: issue.html_url,
-        };
-      });
-      sessionStorage.setItem("issue-likes", JSON.stringify(issueLikes));
-    }
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/likes?select=piece_id,count`, { headers: sbHeaders });
+    if (!res.ok) throw new Error("Supabase " + res.status);
+    const rows = await res.json();
+    rows.forEach((r) => { likeCounts[r.piece_id] = r.count; });
   } catch (err) {
     console.warn("Could not load likes", err);
   }
@@ -506,13 +496,33 @@ async function loadIssueLikes() {
     let activeCategory = "All";
     let currentLightboxPiece = null;
 
-function toggleLike(pieceId) {
-  const info = issueLikes[pieceId];
-  if (info) {
-    window.open(info.url, "_blank", "noopener");
-  } else {
-    alert("Likes are still loading, try again in a moment.");
+async function toggleLike(pieceId) {
+  const wasLiked = likedIds.has(pieceId);
+  const delta = wasLiked ? -1 : 1;
+
+  // Update the screen immediately
+  if (wasLiked) likedIds.delete(pieceId); else likedIds.add(pieceId);
+  likeCounts[pieceId] = Math.max((likeCounts[pieceId] ?? 0) + delta, 0);
+  saveLikes();
+  syncLikeUI(pieceId);
+
+  // Save to Supabase
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/change_like`, {
+      method: "POST",
+      headers: sbHeaders,
+      body: JSON.stringify({ pid: pieceId, delta }),
+    });
+    if (!res.ok) throw new Error("Supabase " + res.status);
+    likeCounts[pieceId] = await res.json();
+  } catch (err) {
+    // Undo if it failed
+    if (wasLiked) likedIds.add(pieceId); else likedIds.delete(pieceId);
+    likeCounts[pieceId] = Math.max((likeCounts[pieceId] ?? 0) - delta, 0);
+    saveLikes();
+    console.warn("Could not save like", err);
   }
+  syncLikeUI(pieceId);
 }
 
     function syncLikeUI(pieceId) {
@@ -742,7 +752,7 @@ function toggleLike(pieceId) {
     // Initialize
     renderFilters();
     renderGallery();
-    loadIssueLikes();
+    loadLikes();
     renderPosts();
   </script>
 </body>
